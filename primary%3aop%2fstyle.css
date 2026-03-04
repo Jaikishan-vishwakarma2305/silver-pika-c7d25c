@@ -1,0 +1,91 @@
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:black;
+color:white;
+text-align:center;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:0;
+}
+
+.container{
+position:relative;
+z-index:2;
+background:rgba(0,0,0,0.6);
+padding:60px;
+border-radius:25px;
+box-shadow:0 20px 60px rgba(0,0,0,0.8);
+}
+
+h1{font-size:50px;}
+
+.cake{
+font-size:90px;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+}
+
+.envelope{
+position:relative;
+width:220px;
+height:140px;
+background:#ff4f81;
+margin:40px auto;
+cursor:pointer;
+border-radius:5px;
+}
+
+.envelope:before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+border-left:110px solid transparent;
+border-right:110px solid transparent;
+border-top:70px solid #ff7aa5;
+transform-origin:top;
+transition:0.6s;
+}
+
+.envelope.open:before{
+transform:rotateX(180deg);
+}
+
+.letter{
+position:absolute;
+width:100%;
+height:100%;
+background:white;
+color:black;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:15px;
+box-sizing:border-box;
+}
+
+.heart{
+position:absolute;
+color:red;
+font-size:20px;
+animation:heartfall 6s linear infinite;
+}
+
+@keyframes heartfall{
+0%{transform:translateY(-50px)}
+100%{transform:translateY(110vh)}
+}
